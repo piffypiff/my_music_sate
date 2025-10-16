@@ -1,0 +1,1 @@
+const player=document.getElementById('audio-player');if(player){console.log('Player ready');}

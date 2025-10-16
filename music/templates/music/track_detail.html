@@ -1,0 +1,5 @@
+{% extends 'music/base.html' %}
+{% block content %}<h2>{{ track.title }} — {{ track.artist }}</h2>
+{% if track.cover %}<img src='{{ track.cover.url }}' width='200'>{% endif %}
+<audio controls id='audio-player'><source src='{{ track.audio_file.url }}' type='audio/mpeg'></audio>
+{% endblock %}

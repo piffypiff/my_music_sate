@@ -1,0 +1,13 @@
+{% load static %}
+<!doctype html>
+<html><head><meta charset='utf-8'><title>SimpleMusic</title>
+<link rel='stylesheet' href='{% static "music/css/main.css" %}'></head>
+<body><header><h1><a href='{% url "music:index" %}'>SimpleMusic</a></h1>
+<nav>
+<a href='{% url "music:library" %}'>Библиотека</a>
+{% if user.is_authenticated %}<a href='{% url "music:logout" %}'>Выйти</a>
+{% else %}<a href='{% url "music:login" %}'>Вход</a>{% endif %}
+</nav></header>
+<main>{% block content %}{% endblock %}</main>
+<script src='{% static "music/js/player.js" %}'></script>
+</body></html>

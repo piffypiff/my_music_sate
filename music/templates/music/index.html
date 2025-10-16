@@ -1,0 +1,8 @@
+{% extends 'music/base.html' %}
+{% block content %}
+<h2>Новинки</h2>
+<form method='get'>{{ form.q }}<button>Поиск</button></form>
+<ul>{% for track in tracks %}
+<li><a href='{% url 'music:track_detail' track.pk %}'>{{ track.title }} — {{ track.artist }}</a></li>
+{% empty %}<li>Нет треков</li>{% endfor %}</ul>
+{% endblock %}
